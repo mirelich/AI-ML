@@ -1,0 +1,10 @@
+test_folds (__main__.ExperimentTests.test_folds) ... ok
+test_metrics (__main__.ExperimentTests.test_metrics) ... ok
+test_partition (__main__.ExperimentTests.test_partition) ... ok
+test_roundtrip (__main__.ExperimentTests.test_roundtrip) ... ok
+test_test_target_isolation (__main__.ExperimentTests.test_test_target_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.733s
+
+OK
