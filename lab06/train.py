@@ -2,7 +2,7 @@ from common import ROOT, normalize, keras
 import matplotlib.pyplot as plt
 import pandas as pd
 
-keras.utils.set_random_seed(8)
+keras.utils.set_random_seed(3)
 (x, y), _ = keras.datasets.fashion_mnist.load_data()
 L = keras.layers
 model = keras.Sequential([
