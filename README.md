@@ -33,13 +33,4 @@ python lab06/check.py --test
 
 В ЛР 6 программа проверки использует готовую модель. Тест и обучение при первом запуске скачивают Fashion-MNIST. Для повторного обучения запустите `python lab06/train.py`, затем повторите проверку с `--test`. Это обновит модель, историю и результаты. Метрики при повторном обучении могут немного отличаться. Для своего файла укажите путь после `--image`, для тёмного предмета на светлом фоне добавьте `--invert`.
 
-## Данные и авторство
 
-1. [Блокнот и Titanic](https://github.com/ulstu/ml/tree/master/ml_course_ru/assignments/ml) из курса УлГТУ. Автор исходного блокнота Yury Kashnitsky, лицензия [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Добавлены решения и результаты. Изменённый блокнот распространяется на тех же условиях.
-2. Сетка и значения функции создаются программой.
-3. P. van der Putten, M. van Someren. [Insurance Company Benchmark (COIL 2000)](https://archive.ics.uci.edu/dataset/125/insurance+company+benchmark+coil+2000). Данные Sentient Machine Research для некоммерческих исследований и обучения. [Условия и описание признаков](lab03/TicDataDescr.txt). Для бинарной цели CARAVAN по заданию выполнена регрессия. R² измеряет долю объяснённой дисперсии.
-4. M. Botta. [Artificial Characters](https://archive.ics.uci.edu/dataset/6/artificial+characters). Из character.tar.Z взяты исходные learn.zip и test.zip. Скрипт читает архивы напрямую и преобразует каждый символ в сетку 12 × 12.
-5. R. Alcock, Y. Manolopoulos. [Synthetic Control Chart Time Series](https://archive.ics.uci.edu/dataset/139/synthetic+control+chart+time+series). Признаки вычисляются по 60 отсчётам каждого ряда. Метки из описания UCI применяются только для сравнения разбиений.
-6. H. Xiao, K. Rasul, R. Vollgraf. [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist), 2017, MIT. В задании № 6 перечень вариантов отсутствует.
-
-Оформление отчётов основано на [примере ZinLak](https://github.com/ZinLak/AI-ML).
