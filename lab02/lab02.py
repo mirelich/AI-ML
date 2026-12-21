@@ -5,10 +5,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parent
-axis = np.linspace(-4, 4, 65)
+axis = np.linspace(-0.625, 0.625, 81)
 x1, x2 = np.meshgrid(axis, axis)
-# В формуле варианта 8 единственная переменная x принята за x1.
-y = 3 / (2 + np.exp(-2 * x1))
+# |x1 + x2| <= 1.25 < pi/2. Разрывов тангенса нет.
+y = np.tan(x1 + x2) * np.sin(x1)
 data = pd.DataFrame(dict(x1=x1.ravel(), x2=x2.ravel(), y=y.ravel()))
 data.to_csv(root / 'data.csv', index=False)
 data = pd.read_csv(root / 'data.csv')
@@ -19,10 +19,10 @@ keep = (data.x1 < data.x1.mean()) | (data.x2 < data.x2.mean())
 data[keep].to_csv(root / 'filtered.csv', index=False)
 print('Отобрано строк', keep.sum())
 fig, axes = plt.subplots(1, 2, figsize=(9, 3.5), layout='constrained')
-for ax, var, fixed in zip(axes, ['x1', 'x2'], ['x2', 'x1']):
-    part = data[data[fixed] == 0]
+for ax, var, fixed, c in zip(axes, ['x1', 'x2'], ['x2', 'x1'], [0, .375]):
+    part = data[data[fixed] == c]
     ax.scatter(part[var], part.y, s=12)
-    ax.set(title=f'{fixed} = 0', xlabel=var, ylabel='y', ylim=(-.05, 1.6))
+    ax.set(title=f'{fixed} = {c}', xlabel=var, ylabel='y')
     ax.grid(alpha=.25)
 fig.savefig(root / 'slices.png', dpi=180)
 fig = plt.figure(figsize=(7, 5), layout='constrained')
